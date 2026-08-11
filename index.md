@@ -19,12 +19,24 @@ Thanks for stopping by — I hope you enjoy exploring this website and find my e
 
 ## Featured projects
 
-<ul>
 {% assign featured = collections.project | sort: "date" | reverse %}
 {% for project in featured limit: 3 %}
-  <li>
-    <a href="{{ project.url | url }}">{{ project.data.title }}</a>
-    — {{ project.data.description }}
-  </li>
+<article class="project-card">
+  <h3><a href="{{ project.url | url }}">{{ project.data.title }}</a></h3>
+  {% if project.data.status %}
+    <p><span class="status status-{{ project.data.status | downcase }}">{{ project.data.status }}</span></p>
+  {% endif %}
+  <p>{{ project.data.description }}</p>
+  {% if project.data.progress %}
+    <div class="progress">
+      <div class="progress-label">
+        <small>Progress</small>
+        <small>{{ project.data.progress }}%</small>
+      </div>
+      <progress value="{{ project.data.progress }}" max="100">{{ project.data.progress }}%</progress>
+    </div>
+  {% endif %}
+</article>
 {% endfor %}
-</ul>
+
+<p><a href="{{ '/projects/' | url }}">See all projects &rarr;</a></p>

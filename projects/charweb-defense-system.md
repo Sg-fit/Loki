@@ -2,6 +2,8 @@
 title: Charweb — AI Agent Defense System
 date: 2026-06-01
 description: A live behavioral biometrics pipeline that distinguishes human users from AI browsing agents on a real, fully-instrumented social web app.
+status: Active
+progress: 75
 technologies: Flask, Flask-SocketIO, Gunicorn, Cloudflare Tunnel, SQLite/SQLAlchemy, scikit-learn, Python, JavaScript
 github: https://github.com/Sg-fit/Charweb
 demo: https://charweb.net
@@ -27,3 +29,18 @@ Building and deploying a real production Flask app — from database migrations 
 ## Challenges
 
 Getting believable, varied behavioral data out of AI agents required building multiple agent architectures myself — scripted Playwright bots at different sophistication tiers, an LLM-driven agent, and a custom autonomous agent — since off-the-shelf bots don't produce realistic browsing behavior to detect against.
+
+## Progress
+
+**August 2026 — deployed and collecting.** The testbed is live and generating
+data. Current dataset: 70 scripted Playwright sessions across four
+sophistication tiers (23 / 17 / 15 / 15), 4 GPT-backed and 3 Gemini-backed
+LLM-agent sessions, 1 session from Fenris (the custom agent), and 6 independent
+human participants plus session-chunked data from heavier users.
+
+**Next.**
+
+- Bring the undersampled agent arms — Gemini, GPT, Fenris — up to 10–15+ sessions each
+- Scale human subjects from 6 to 30–50 independent participants
+- Add Selenium and browser-use alongside Playwright as capture harnesses
+- IRB / consent and anonymization review before any public dataset release

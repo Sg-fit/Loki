@@ -7,15 +7,27 @@ permalink: /projects/
 
 # Projects
 
-This is a collection of what I have been doing in my field of interest and my exploration of the broader world. 
+What I've been building in computer science and cybersecurity, and where each one currently stands. Percentages are my own estimate of how close a project is to the goal I set for it — not a promise.
 
 {% assign sorted = collections.project | sort: "date" | reverse %}
 {% for project in sorted %}
-<article>
+<article class="project-card">
   <h2><a href="{{ project.url | url }}">{{ project.data.title }}</a></h2>
+  {% if project.data.status %}
+    <p><span class="status status-{{ project.data.status | downcase }}">{{ project.data.status }}</span></p>
+  {% endif %}
   <p>{{ project.data.description }}</p>
+  {% if project.data.progress %}
+    <div class="progress">
+      <div class="progress-label">
+        <small>Progress</small>
+        <small>{{ project.data.progress }}%</small>
+      </div>
+      <progress value="{{ project.data.progress }}" max="100">{{ project.data.progress }}%</progress>
+    </div>
+  {% endif %}
   <small>
-    {{ project.date | date: "%B %e, %Y" }}
+    Updated {{ project.date | date: "%B %e, %Y" }}
     {% if project.data.technologies %} &middot; {{ project.data.technologies }}{% endif %}
   </small>
 </article>

@@ -13,6 +13,58 @@ main article h2 {
   margin-bottom: 0.25rem;
 }
 
+/* --- Project cards, status badges, progress bars ------------------------ */
+
+.project-card {
+  padding: 1.25rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+.project-card h2,
+.project-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+
+/* Colors come from Pico's palette so they work in light and dark mode */
+.status-active    { color: var(--pico-primary); }
+.status-ongoing   { color: var(--pico-primary); }
+.status-complete  { color: var(--pico-ins-color); }
+.status-completed { color: var(--pico-ins-color); }
+.status-paused    { color: var(--pico-muted-color); }
+.status-planned   { color: var(--pico-muted-color); }
+
+.progress {
+  margin-bottom: 0.75rem;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.progress progress {
+  margin-bottom: 0;
+}
+
+/* Tables in project write-ups stay readable on small screens */
+main table {
+  display: block;
+  overflow-x: auto;
+}
+
 /* Screenshots keep their aspect ratio and never overflow */
 img {
   max-width: 100%;

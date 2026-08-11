@@ -4,10 +4,22 @@ layout: base.liquid
 <article>
   <header>
     <h1>{{ title }}</h1>
+    {% if status %}
+      <p><span class="status status-{{ status | downcase }}">{{ status }}</span></p>
+    {% endif %}
     <p>{{ description }}</p>
+    {% if progress %}
+      <div class="progress">
+        <div class="progress-label">
+          <small>Progress</small>
+          <small>{{ progress }}%</small>
+        </div>
+        <progress value="{{ progress }}" max="100">{{ progress }}%</progress>
+      </div>
+    {% endif %}
     <p>
       <small>
-        <strong>Date:</strong> {{ date | date: "%B %d, %Y" }}
+        <strong>Last updated:</strong> {{ date | date: "%B %d, %Y" }}
         {% if technologies %}&middot; <strong>Built with:</strong> {{ technologies }}{% endif %}
       </small>
     </p>
